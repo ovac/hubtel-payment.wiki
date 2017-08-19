@@ -1,6 +1,6 @@
 # Transaction
 
-_Transaction_ is an abstract class extended by all classes used to create, send and review transaction. It's extends the _Api_ class and holds the properties required by all types of transaction.
+_Transaction_ is an abstract class extended by all classes used to receive, send, refund and review transaction. It's extends the _Api_ class and holds the properties required by all types of transaction.
 
 Transaction can be used from the following classes:
 - [Pay][]
