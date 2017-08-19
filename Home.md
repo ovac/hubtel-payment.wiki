@@ -2,12 +2,13 @@ OVAC\Hubtel-Payment gives you access to the following core classes :
 
 ## Core classes
 
+- [Transaction][]
+
 - [Config][]
 - [Pay][]
 - [ReceiveMoney][]
 - [SendMoney][]
 - [Refund][]
-- [Transaction][]
 
 [Config]: wiki/Config
 [Pay]: wiki/Pay
