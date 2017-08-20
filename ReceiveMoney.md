@@ -63,23 +63,23 @@ public function someClass(Config $config)
 The `from` method can be called statically, thus creates an instance of the receive money class. The to method takes the phone number that the money is going to be sent from:
 
 ```php
-	use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
+    use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
 
-	// Sets the number to bill from.
-	// So that it can be changed to other parameter setup methods.
-	$receiveMoney = ReceiveMoney::from('0553577261');
+    // Sets the number to bill from.
+    // So that it can be changed to other parameter setup methods.
+    $receiveMoney = ReceiveMoney::from('0553577261');
 ```
 
 The `to` method can also be chained to an instance that already exists and 
 
 ```php
-	use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
+    use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
 
-	$receiveMoney = ReceiveMoney::from('0553577261');
+    $receiveMoney = ReceiveMoney::from('0553577261');
 
-	// This will set the number that the mobile that will receive the payment prompt
-	// If a number was previously set, it will be updated.
-	$receiveMoney->from('0553577261');
+    // This will set the number that the mobile that will receive the payment prompt
+    // If a number was previously set, it will be updated.
+    $receiveMoney->from('0553577261');
 ```
 
 <a name="method-amount"></a>
@@ -87,24 +87,24 @@ The `to` method can also be chained to an instance that already exists and
 The `amount` method can be called statically, thus creates an instance of the receive money class. The `amount` method takes the value of the transaction and returns the ReceiveMoney instance:
 
 ```php
-	
-	use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
+    
+    use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
 
-	// Sets the amount of money that will be billed to the client
-	$receiveMoney = ReceiveMoney::amount(100.90);
+    // Sets the amount of money that will be billed to the client
+    $receiveMoney = ReceiveMoney::amount(100.90);
 ```
 
 The `amount` method can also be chained to an instance that already exists and 
 
 ```php
-	
-	use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
+    
+    use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
 
-	$receiveMoney = ReceiveMoney::amount('0553577261');
+    $receiveMoney = ReceiveMoney::amount('0553577261');
 
-	// This will set amount of .
-	// but if a number was previously set, it will be updated.
-	$receiveMoney->amount('0553577261');
+    // This will set amount of .
+    // but if a number was previously set, it will be updated.
+    $receiveMoney->amount('0553577261');
 ```
 
 <a name="method-description"></a>
@@ -112,7 +112,7 @@ The `amount` method can also be chained to an instance that already exists and
 The `description` method takes in a string of the description of the transaction:
 
 ```php
-	$receiveMoney->description('Money for rent'); //Describe the transaction
+    $receiveMoney->description('Money for rent'); //Describe the transaction
 ```
 
 <a name="method-customerEmail"></a>
@@ -120,7 +120,7 @@ The `description` method takes in a string of the description of the transaction
 The `customerEmail` method takes in a string of the Mobile Money (Payer) Sender's Email address:
 
 ```php
-	$receiveMoney->customerEmail('contact@ovac4u.com'); //Email of the Sender (Payer)
+    $receiveMoney->customerEmail('contact@ovac4u.com'); //Email of the Sender (Payer)
 ```
 
 <a name="method-customerName"></a>
@@ -128,7 +128,7 @@ The `customerEmail` method takes in a string of the Mobile Money (Payer) Sender'
 The `customerName` method takes in a string of the Receiver's Name:
 
 ```php
-	$receiveMoney->customerName('John Doe'); //Name of the Sender (Payer)
+    $receiveMoney->customerName('John Doe'); //Name of the Sender (Payer)
 ```
 
 <a name="method-setCustomer"></a>
@@ -137,16 +137,16 @@ The `setCustomer` The `customerName` method takes in an `array` of the key and v
 This can be used instead of calling `customerName` and `customerEmail` seperately.
 
 ```php
-	// This way, all customer details are set at once.
-	$receiveMoney = ReceiveMoney::amount(100.00)->setCustomer([
+    // This way, all customer details are set at once.
+    $receiveMoney = ReceiveMoney::amount(100.00)->setCustomer([
         'name' => 'Ariama Victor',
         'email' => 'contact@ovac4u.com',
         'phone' => '0553577261'
     ]);
 
 
-	// With this method, you can set only one or two instead of all three, so this will also work
-	$receiveMoney = ReceiveMoney::from(0553577261)
+    // With this method, you can set only one or two instead of all three, so this will also work
+    $receiveMoney = ReceiveMoney::from(0553577261)
         ->setCustomer([
             'name' => 'Ariama Victor',
             'email' => 'contact@ovac4u.com',
@@ -158,7 +158,7 @@ This can be used instead of calling `customerName` and `customerEmail` seperatel
 The `callbackOnSuccess` method takes in a url to which Hubtel will send a cllback after a successful payment.
 
 ```php
-	$receiveMoney->callbackOnSuccess('http://your_url_for_hubtel_callback_on_success');
+    $receiveMoney->callbackOnSuccess('http://your_url_for_hubtel_callback_on_success');
 ```
 
 <a name="method-callbackOnError"></a>
@@ -167,7 +167,7 @@ The `callbackOnError` method takes in a url to which Hubtel will send a callback
 or if there is no money or not enough money in the account of the user.
 
 ```php
-	$receiveMoney->callbackOnError('http://your_url_for_hubtel_callback_on_error');
+    $receiveMoney->callbackOnError('http://your_url_for_hubtel_callback_on_error');
 ```
 
 
@@ -178,10 +178,10 @@ This can be used instead of calling `callBackOnError` and `callBackOnSuccess` se
 
 ```php
 
-	use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
+    use OVAC\HubtelPayment\Api\Transaction\ReceiveMoney;
 
-	// This way, all customer details are set at once.
-	$receiveMoney = ReceiveMoney::amount(100.00)->setCallback([
+    // This way, all customer details are set at once.
+    $receiveMoney = ReceiveMoney::amount(100.00)->setCallback([
         'success' => 'http://your_url_for_hubtel_callback_on_success',
         'error' => 'http://your_url_for_hubtel_callback_on_error',
     ]);
@@ -194,8 +194,8 @@ The `callback` method takes in a `string` the url to send callback to both for s
 On the route handling this url, you could use an `if` statement to determine if the callback was successful or an error occured.
 
 ```php
-	// This way, all customer details are set at once.
-	$receiveMoney = ReceiveMoney::amount(100.00)->callback([
+    // This way, all customer details are set at once.
+    $receiveMoney = ReceiveMoney::amount(100.00)->callback([
         'success' => 'http://your_url_for_hubtel_callback_on_success',
         'error' => 'http://your_url_for_hubtel_callback_on_error',
     ]);
@@ -207,7 +207,7 @@ The `run` method can be called after all the parameters have been provided. it c
 Note: Some parameters are required by the hubtel server and must be available before the run method is called. The client will throw an error if the required paramseters have not been setup. They have been listed at the bottom of this page. You can also checkout [Hubtel ReceiveMoney Request Params]() for the required and optional params.
 
 ```php
-	// The call to the ReceiveMoney Run method will return a Json Response from the hubtel API Server.
+    // The call to the ReceiveMoney Run method will return a Json Response from the hubtel API Server.
     $receiveMoney->run();
 ```
 
@@ -215,7 +215,7 @@ Note: Some parameters are required by the hubtel server and must be available be
 The ReceiveMoney method supports mass assigment upon creating a new instance of the class. The Mass assinable values can be passed into the constructor as an arguement in a cascading array format as follows:
 
 ```php
-	$receiveMoney = new ReceiveMoney(array(
+    $receiveMoney = new ReceiveMoney(array(
         'customer' => array(
             'name' => $this->customerName,
             'email' => $this->customerEmail,
@@ -231,14 +231,14 @@ The ReceiveMoney method supports mass assigment upon creating a new instance of 
         'token' => $this->token,
         'feesOnCustomer' => true,
     ));
-	
-	// This will run the transaction and prompt the phone number as an agent.
+    
+    // This will run the transaction and prompt the phone number as an agent.
     receiveMoney->run();
 ```
 
 ## Generic Methods
 This class inherits and implements generic methods that cn be accessed and used as follows:
 
-Methods | Arguments | Description	
+Methods | Arguments | Description    
 ------- | ----------| -----------
 hello   | hi        | dddd
